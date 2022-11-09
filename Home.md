@@ -37,6 +37,7 @@ TODO for some hooks: pass classes to callbacks
   sets different values. see:
   - https://github.com/ValveSoftware/source-sdk-2013/blob/0d8dceea4310fde5706b3ce1c70609d72a38efdf/sp/src/game/server/props.cpp#L5927-L5944
   - https://github.com/ValveSoftware/source-sdk-2013/blob/0d8dceea4310fde5706b3ce1c70609d72a38efdf/sp/src/game/shared/baseentity_shared.cpp#L330-L445
+
   there's most likely more. i didn't bother searching
 - Precache() // dunno
 - Activate() // don't know either. see the first link in KeyValue
