@@ -1,7 +1,9 @@
 # console:
-- lua_runstring \<lua\> // runs string inside \<lua\>
-- lua_run \<filename\> // runs lua file from JBMod/jbmod/lua/\<filename\>.lua
-- lua_debugcallback \<value\> // calls callback called "test" with value \<value\>
+command | description
+-|-
+lua_runstring \<lua\> | runs a lua string inside \<lua\>
+lua_run \<filename\> | runs a .lua file from JBMod/jbmod/lua/\<filename\>.lua
+lua_debugcallback \<value\> | calls callback called "test" with value \<value\>
 
 # lua:
 hook.set(string hookName, function callback) // sets a hook for hookName. currently doesn't support multiple hooks
@@ -26,21 +28,22 @@ TODO for some hooks: pass classes to callbacks
 
 ## interfaces:
 ### ServerTools
-- BaseEntity CreateEntityByName(String name) // creates an entity by name. for example physics_prop
-- DispatchSpawn(BaseEntity entity) // spawns an entity.
+function | description
+-|-
+CBaseEntity CreateEntityByName(String name) | creates an entity by name. for example physics_prop
+DispatchSpawn(CBaseEntity entity) | spawns an entity
+CBaseEntity GetBaseEntityByEntIndex(int index) | gets a CBaseEntity by index
 
 ## types:
 **TODO: USING CUSTOM TYPES AFTER THEIR DELITION WILL CRASH YOUR GAME OR LEAD TO UNDEFINED BEHAVIOUR**
-### BaseEntity
-- KeyValue(string key, string value) 
-
-  sets different values. see:
-  - https://github.com/ValveSoftware/source-sdk-2013/blob/0d8dceea4310fde5706b3ce1c70609d72a38efdf/sp/src/game/server/props.cpp#L5927-L5944
-  - https://github.com/ValveSoftware/source-sdk-2013/blob/0d8dceea4310fde5706b3ce1c70609d72a38efdf/sp/src/game/shared/baseentity_shared.cpp#L330-L445
-
-  there's most likely more. i didn't bother searching
-- Precache() // dunno
-- Activate() // don't know either. see the first link in KeyValue
+### CBaseEntity
+method | desctiption
+-|-
+KeyValue(string key, string value) | sets different values. see:<br>https://github.com/ValveSoftware/source-sdk-2013/blob/0d8dceea4310fde5706b3ce1c70609d72a38efdf/sp/src/game/server/props.cpp#L5927-L5944<br>https://github.com/ValveSoftware/source-sdk-2013/blob/0d8dceea4310fde5706b3ce1c70609d72a38efdf/sp/src/game/shared/baseentity_shared.cpp#L330-L445<br>there's most likely more. i didn't bother searching
+Precache() | this has something to do with preloading models. i didn't dig deeper
+Activate() | not sure.
+bool IsMoving() | returns true if entity is moving/not in physics sleep
+SetModel(string model) | sets model by path to .mdl
 
 ## examples:
 create a bunch of cabinets in the middle of the map
