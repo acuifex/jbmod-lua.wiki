@@ -27,12 +27,16 @@ TODO for some hooks: pass classes to callbacks
 - ClientCommand(string cmd)
 
 ## interfaces:
-### ServerTools
+### IServerTools
 function | description
 -|-
 CBaseEntity CreateEntityByName(String name) | creates an entity by name. for example physics_prop
 DispatchSpawn(CBaseEntity entity) | spawns an entity
 CBaseEntity GetBaseEntityByEntIndex(int index) | gets a CBaseEntity by index
+RemoveEntity(CBaseEntity entity) | removes entity
+CBaseEntity FirstEntity() | get first entity
+CBaseEntity NextEntity(CBaseEntity entity) | get next entity // TODO: this probably returns null on last entity. HANDLE THIS!!!
+CBaseEntity FindEntityByHammerID(int index) | get entity by hammer id // TODO: same as above
 
 ## types:
 **TODO: USING CUSTOM TYPES AFTER THEIR DELITION WILL CRASH YOUR GAME OR LEAD TO UNDEFINED BEHAVIOUR**
@@ -44,16 +48,17 @@ Precache() | this has something to do with preloading models. i didn't dig deepe
 Activate() | not sure.
 bool IsMoving() | returns true if entity is moving/not in physics sleep
 SetModel(string model) | sets model by path to .mdl
+string GetClassname() | get class name of the entity (i.e. prop_physics)
 
 ## examples:
 create a bunch of cabinets in the middle of the map
 ```lua
 for i=1572,1672,5 do
-	local w = ServerTools.CreateEntityByName('physics_prop')
+	local w = IServerTools.CreateEntityByName('physics_prop')
 	w:KeyValue('origin', tostring(i)..' -7880 290')
 	w:KeyValue('model', 'models/props_wasteland/controlroom_filecabinet001a.mdl')
 	w:Precache()
-	ServerTools.DispatchSpawn(w)
+	IServerTools.DispatchSpawn(w)
 	w:Activate()
 end
 ```
